@@ -1,11 +1,10 @@
-
 <script setup>
 import { onMounted, ref, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useProductsStore } from '@/stores/products'
 import Banner from '@/components/BannerComponent.vue'
 import { useBannerStore } from '@/stores/useBannerStore'
-import CardComponent from '@/components/CardComponent.vue'
+import CardComponent from '@/components/Products/CardComponent.vue'
 import FilterComponent from '@/components/FilterComponent.vue'
 import InstallButton from '../components/InstallButton.vue'
 

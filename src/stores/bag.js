@@ -7,7 +7,6 @@ import comprasApi from '@/api/comprasApi'
 export const useBagStore = defineStore('bag', () => {
   const authStore = useAuthStore()
   const productsStore = useProductsStore()
-
   const items = ref([])
   const compraId = ref(null)
   const loading = ref(false)
@@ -15,7 +14,6 @@ export const useBagStore = defineStore('bag', () => {
   function normalizeItem(item) {
     const produtoId = item.produto_id ?? item.produto?.id
     const variacaoId = item.variacao_id ?? item.variacao?.id
-
     const produto = productsStore.products.find(
       p => String(p.id) === String(produtoId)
     )
@@ -60,7 +58,6 @@ export const useBagStore = defineStore('bag', () => {
       compraId.value = null
       return
     }
-
     loading.value = true
 
     try {
@@ -102,7 +99,6 @@ export const useBagStore = defineStore('bag', () => {
 
     const quantidadeValida =
       Number(quantidade) > 0 ? Number(quantidade) : 1
-
     const existingItem = items.value.find(
       item => item.id === product.id
     )
@@ -158,9 +154,7 @@ export const useBagStore = defineStore('bag', () => {
   )
 
   const descontos = computed(() => 0)
-
   const total = computed(() => subtotal.value - descontos.value)
-
   const totalItems = computed(() =>
     items.value.reduce((total, item) => total + item.quantidade, 0)
   )
