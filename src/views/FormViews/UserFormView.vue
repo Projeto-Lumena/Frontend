@@ -10,50 +10,41 @@ import authApi from '@/api/authApi'
 const authStore = useAuthStore()
 const router = useRouter()
 const store = useInputStore()
-
 const fotoPreview = ref(null)
 const uploadingFoto = ref(false)
 const fotoFile = ref(null)
 
 function handleFotoChange(event) {
   const file = event.target.files[0]
-
   if (!file) return
-
   fotoFile.value = file
   fotoPreview.value = URL.createObjectURL(file)
 }
 
 async function handleRegister() {
   store.resetErrors()
-
   let possuiErro = false
 
   if (!store.campos.userInputNome.value.trim()) {
     store.campos.userInputNome.error = 'Informe seu nome completo.'
     possuiErro = true
   }
-
   if (!store.campos.userInputDataNascimento.value) {
     store.campos.userInputDataNascimento.error = 'Informe sua data de nascimento.'
     possuiErro = true
   }
-
   if (!store.campos.userInputTelefone.value.trim()) {
     store.campos.userInputTelefone.error = 'Informe seu telefone.'
     possuiErro = true
   }
-
   if (!store.campos.userInputEmail.value.trim()) {
     store.campos.userInputEmail.error = 'Informe seu e-mail.'
     possuiErro = true
   }
-
   if (!store.campos.userInputSenha.value.trim()) {
     store.campos.userInputSenha.error = 'Informe sua senha.'
     possuiErro = true
   }
-
   if (possuiErro) {
     return
   }
@@ -77,12 +68,9 @@ async function handleRegister() {
       await authApi.updateProfile(usuario.id, {
         foto_attachment_key: fotoAttachmentKey
       })
-
       uploadingFoto.value = false
     }
-
     store.resetForm()
-
     fotoPreview.value = null
     fotoFile.value = null
 
@@ -102,7 +90,6 @@ async function handleRegister() {
       console.error(err)
       return
     }
-
     Object.keys(errors).forEach((campo) => {
       switch (campo) {
         case 'name':
@@ -122,7 +109,6 @@ async function handleRegister() {
           break
       }
     })
-
     console.error('Erro no cadastro:', err)
   }
 }
@@ -143,7 +129,7 @@ async function handleRegister() {
             <img :src="fotoPreview" alt="Preview da foto" class="w-[90px] h-[90px] object-cover border border-gray-300">
             <span class="text-sm text-gray-500"> Foto selecionada </span>
           </div>
-          <label class="inline-block border border-[#0C2645] px-4 py-2 cursor-pointer text-[#0C2645] hover:shadow-lg"> Adicionar foto
+          <label class="inline-block border border-[#0C2645] px-4 py-2 cursor-pointer text-[#0C2645] hover:shadow-lg">Adicionar foto
             <input type="file" accept="image/jpeg,image/png" class="hidden" @change="handleFotoChange">
           </label>
         </div>

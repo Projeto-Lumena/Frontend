@@ -2,7 +2,19 @@
   "name": "frontend",
   "version": "0.0.0",
   "private": true,
+  "description": "This template should help get you started developing with Vue 3 in Vite.",
+  "homepage": "https://github.com/Projeto-Lumena/Frontend#readme",
+  "bugs": {
+    "url": "https://github.com/Projeto-Lumena/Frontend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Projeto-Lumena/Frontend.git"
+  },
+  "license": "ISC",
+  "author": "",
   "type": "module",
+  "main": "eslint.config.js",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
